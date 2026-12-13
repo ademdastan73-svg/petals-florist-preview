@@ -265,6 +265,48 @@ footer{background:var(--sea-d);color:#a9c2ba;font-size:.85rem;padding:28px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#dbe9e4}
 
+
+/* ---- bloom hero ---- */
+.bloom{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:110px 24px 90px;
+ background:radial-gradient(120% 80% at 50% 0%,#fff6f1 0%,#fbe9e2 38%,#f5ddd3 62%,#dfe9df 100%)}
+.bloom::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(47,93,85,.10));pointer-events:none}
+.petals{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.flyers{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fly{position:absolute;filter:drop-shadow(0 26px 30px rgba(80,30,20,.22));will-change:transform}
+.f1{width:clamp(200px,26vw,420px);left:-4%;top:6%}
+.f2{width:clamp(170px,20vw,330px);left:8%;bottom:-2%}
+.f3{width:clamp(140px,15vw,260px);left:-5%;top:48%}
+.f4{width:clamp(190px,24vw,390px);right:-3%;top:5%}
+.f5{width:clamp(170px,21vw,340px);right:6%;bottom:-2%}
+.f6{width:clamp(140px,15vw,260px);right:-5%;top:47%}
+.bl-text{position:relative;z-index:2;max-width:720px;text-align:center;background:radial-gradient(closest-side,rgba(255,246,241,.85),rgba(255,246,241,0));padding:30px}
+.bl-text .kicker{justify-content:center}
+.bl-text .kicker::after{content:"";width:22px;height:1px;background:currentColor}
+.bloom h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:300}
+.bloom h1 .script{font-size:1.15em;color:var(--coral);font-weight:600;display:inline-block;transform:rotate(-3deg)}
+.bloom .lede{font-size:1.15rem;color:var(--muted);max-width:34em;margin:24px auto 30px}
+.bloom .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.bloom .facts{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:30px;font-size:.92rem;color:var(--muted)}
+.bloom .facts b{color:var(--ink)}
+@media (max-width:860px){
+ .bloom{align-items:flex-start;padding-top:220px;padding-bottom:200px}
+ .f1{width:170px;left:-34px;top:62px}.f4{width:160px;right:-30px;top:70px}
+ .f3{display:block;width:120px;left:30%;top:58px}
+ .f2{width:150px;left:-24px;bottom:10px}.f5{width:150px;right:-20px;bottom:6px}.f6{display:none}
+ .bl-text{padding:10px}
+}
+/* ---- season garden ---- */
+.season{padding:96px 0 70px;overflow:hidden;background:linear-gradient(180deg,#dfe9df 0%,var(--chalk) 22%)}
+.season-head{text-align:center;margin-bottom:40px}.season-head .kicker{justify-content:center}
+.garden{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:36px}
+.row[data-from="1"]{flex-direction:row-reverse;text-align:right}
+.row img{width:clamp(200px,34vw,400px);filter:drop-shadow(0 30px 30px rgba(80,30,20,.18))}
+.row .cap{font-size:1.2rem;color:var(--muted);max-width:22em}
+.row .cap .script{display:block;font-size:clamp(2.6rem,6vw,4.6rem);color:var(--sea);line-height:1;margin-bottom:6px}
+.row:nth-child(even) .script{color:var(--coral-d)}
+.season-note{text-align:center;color:var(--muted);margin-top:40px}
+@media (max-width:640px){.row,.row[data-from="1"]{flex-direction:column;text-align:center;gap:6px}.row img{width:72vw}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
@@ -288,29 +330,46 @@ footer a{color:#dbe9e4}
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="htext">
-      <div class="kicker">51 King Street · Bridlington</div>
-      <h1>Flowers tied by hand, a few streets from the <span class="script">sea</span>.</h1>
-      <p class="lede">Petals Florist is a family flower shop run by Julie &amp; Cerys. Bouquets for birthdays and new babies, thoughtful funeral tributes, wedding flowers, and same-day delivery around Bridlington on orders placed before 2pm.</p>
-      <div class="ctas">
-        <a class="btn btn-coral" href="#builder">Build a bouquet &amp; write the card</a>
-        <a class="btn btn-line" href="tel:+441262409536">Ring the shop</a>
-      </div>
-      <div class="facts">
-        <span><b>Same day</b> if ordered by 2pm</span>
-        <span><b>251</b> reviews on Direct2Florist</span>
-        <span><b>Fresh stock</b> arrives daily from Holland</span>
-      </div>
+<section class="bloom" id="top">
+  <canvas class="petals" aria-hidden="true"></canvas>
+  <div class="flyers" aria-hidden="true">
+    <img class="fly f1" data-from="-1" src="img/b-redrose.png" alt="">
+    <img class="fly f2" data-from="-1" src="img/b-white.png" alt="">
+    <img class="fly f3" data-from="-1" src="img/b-jingle.png" alt="">
+    <img class="fly f4" data-from="1" src="img/b-champagne.png" alt="">
+    <img class="fly f5" data-from="1" src="img/b-festive.png" alt="">
+    <img class="fly f6" data-from="1" src="img/b-redforest.png" alt="">
+  </div>
+  <div class="bl-text">
+    <div class="kicker">51 King Street · Bridlington</div>
+    <h1>Flowers tied by hand, a few streets from the <span class="script">sea</span>.</h1>
+    <p class="lede">A family flower shop run by Julie &amp; Cerys. Bouquets for birthdays and new babies, thoughtful funeral tributes, wedding flowers, and same-day delivery around Bridlington on orders placed before 2pm.</p>
+    <div class="ctas">
+      <a class="btn btn-coral" href="#builder">Build a bouquet &amp; write the card</a>
+      <a class="btn btn-line" href="tel:+441262409536">Ring the shop</a>
     </div>
-    <div class="bench" aria-hidden="false">
-      <figure class="print p1"><img src="img/peach-roses-stand.jpg" width="258" height="458" alt="Peach and cream roses arranged on a white wrought-iron stand inside Petals Florist"><figcaption>peach &amp; cream</figcaption></figure>
-      <figure class="print p2"><img src="img/gerbera-handtied.jpg" width="252" height="458" alt="A hand-tied bouquet of white gerberas and greenery held up in the shop"><figcaption>just tied</figcaption></figure>
-      <svg class="twine" viewBox="0 0 260 60" aria-hidden="true"><path d="M2 40 C 60 10, 110 60, 160 30 S 240 20, 258 36" fill="none" stroke="#b8956a" stroke-width="2" stroke-dasharray="1 0"/></svg>
-      <div class="tag" aria-hidden="true">made on King Street, wrapped with care</div>
+    <div class="facts">
+      <span><b>Same day</b> if ordered by 2pm</span>
+      <span><b>251</b> reviews on Direct2Florist</span>
+      <span><b>Fresh stock</b> arrives daily from Holland</span>
     </div>
   </div>
+</section>
+
+<section class="season" aria-labelledby="season-h">
+  <div class="wrap season-head">
+    <div class="kicker">In the shop this season</div>
+    <h2 id="season-h">Roses, lilies, berries <em>and a lot of ribbon.</em></h2>
+  </div>
+  <div class="garden">
+    <div class="row" data-from="-1"><img src="img/b-redrose.png" alt="Christmas Sensation: red roses, orchids, eucalyptus and red berries" loading="lazy"><div class="cap"><span class="script">Christmas Sensation</span>red roses, green orchids, ilex berries</div></div>
+    <div class="row" data-from="1"><img src="img/b-white.png" alt="Ava: white lilies, roses and silver foliage in a gift box" loading="lazy"><div class="cap"><span class="script">Ava</span>white lilies and roses, boxed in silver</div></div>
+    <div class="row" data-from="-1"><img src="img/b-festive.png" alt="Festive Grandeur: red gerberas, lilies and bronze chrysanthemums in a star box" loading="lazy"><div class="cap"><span class="script">Festive Grandeur</span>lilies, gerberas, bronze spider mums</div></div>
+    <div class="row" data-from="1"><img src="img/b-champagne.png" alt="Sparkling Champagne: white calla lilies, roses and anthurium hand-tied" loading="lazy"><div class="cap"><span class="script">Sparkling Champagne</span>calla lilies and cream roses, hand-tied</div></div>
+    <div class="row" data-from="-1"><img src="img/b-redforest.png" alt="Red Forest: red roses, gerberas and yellow spray roses in a red box" loading="lazy"><div class="cap"><span class="script">Red Forest</span>red roses, sunny spray roses</div></div>
+    <div class="row" data-from="1"><img src="img/b-candle.png" alt="Yuletide Glow: a candle table centre with red carnations, pine cones and fir" loading="lazy"><div class="cap"><span class="script">Yuletide Glow</span>a candle centrepiece for the table</div></div>
+  </div>
+  <p class="wrap season-note">Ask in the shop or ring 01262 409536 for what's in today. Every bouquet is made up by hand, so no two are quite the same.</p>
 </section>
 <svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C 100 2, 200 26, 300 14 S 500 2, 600 14 800 26, 900 14 1100 2, 1200 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 
@@ -747,6 +806,41 @@ footer a{color:#dbe9e4}
   document.getElementById('prev').addEventListener('click',function(){step(-1)});
   document.getElementById('next').addEventListener('click',function(){step(1)});
 
+
+  /* ---------- bloom: flying bouquets + petals ---------- */
+  if(!reduce && window.gsap){
+    gsap.utils.toArray('.fly').forEach(function(el,k){
+      var d=+el.dataset.from;
+      gsap.from(el,{x:d*window.innerWidth*0.7,y:gsap.utils.random(-120,120),rotation:d*gsap.utils.random(40,90),scale:.5,opacity:0,duration:1.5,delay:.15+k*0.12,ease:'back.out(1.3)'});
+      gsap.to(el,{rotation:'+='+(d*6),y:'-=14',duration:3+k*.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8});
+      if(window.ScrollTrigger){ gsap.to(el,{xPercent:d*60,yPercent:-30,ease:'none',scrollTrigger:{trigger:'.bloom',start:'top top',end:'bottom top',scrub:true}}); }
+    });
+    gsap.from('.bl-text > *',{y:30,opacity:0,duration:1,stagger:.1,delay:.5,ease:'power2.out'});
+    if(window.ScrollTrigger){
+      gsap.utils.toArray('.row').forEach(function(r){
+        var d=+r.dataset.from;
+        gsap.from(r.querySelector('img'),{x:d*window.innerWidth*0.6,rotation:d*35,opacity:0,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 95%',end:'top 45%',scrub:1}});
+        gsap.from(r.querySelector('.cap'),{x:-d*120,opacity:0,ease:'power2.out',scrollTrigger:{trigger:r,start:'top 85%',end:'top 50%',scrub:1}});
+      });
+    }
+  }
+  (function(){
+    var c=document.querySelector('.petals'); if(!c||reduce) return;
+    var x=c.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1),P=[],on=true;
+    var cols=['#e46f55','#f29a8a','#d9435a','#f7c1b5','#c4553d','#fbd9cf'];
+    function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+    size(); window.addEventListener('resize',size);
+    var n=W<700?30:70;
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H-H,r:6+Math.random()*9,s:.4+Math.random()*.9,a:Math.random()*6.28,v:(Math.random()-.5)*.03,w:Math.random()*6.28,c:cols[i%cols.length]});
+    new IntersectionObserver(function(e){on=e[0].isIntersecting;}).observe(c);
+    (function t(){ requestAnimationFrame(t); if(!on) return; x.clearRect(0,0,W,H);
+      P.forEach(function(p){ p.y+=p.s; p.w+=.02; p.x+=Math.sin(p.w)*.7; p.a+=p.v;
+        if(p.y>H+20){p.y=-20;p.x=Math.random()*W;}
+        x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.scale(1,Math.abs(Math.cos(p.w))*.6+.4);
+        x.fillStyle=p.c; x.globalAlpha=.75; x.beginPath(); x.moveTo(0,-p.r);
+        x.bezierCurveTo(p.r*.9,-p.r*.6,p.r*.7,p.r*.7,0,p.r); x.bezierCurveTo(-p.r*.7,p.r*.7,-p.r*.9,-p.r*.6,0,-p.r); x.fill(); x.restore(); });
+    })();
+  })();
   /* ---------- smooth scroll + reveals ---------- */
   if(!reduce && window.Lenis){
     var lenis=new Lenis({lerp:.11});
